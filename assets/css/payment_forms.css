@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Componente: Pasarela e Inputs Financieros (Add Payment Method)
+   ========================================================================== */
+
+:root {
+  --rich-black: #0c0c16;
+  --card-bg: #161629;
+  --medium-slate: #6666ff;
+  --periwinkle: #b8baff;
+  --white: #ffffff;
+  --neon-cyan: #00ffcc;
+  --border-subtle: rgba(102, 102, 255, 0.2);
+  --transition-fast: all 0.2s ease-in-out;
+}
+
+body.checkout-page {
+  background-color: var(--rich-black);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  margin: 0;
+}
+
+/* Contenedor del Formulario */
+.checkout-container {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  padding: 2.5rem;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(102, 102, 255, 0.05);
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--periwinkle);
+  text-decoration: none;
+  margin-bottom: 1.75rem;
+  transition: var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--white);
+  transform: translateX(-2px);
+}
+
+/* Títulos */
+.checkout-header {
+  margin-bottom: 2rem;
+}
+
+.checkout-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.checkout-header p {
+  font-size: 0.9rem;
+  color: rgba(201, 232, 255, 0.6);
+  line-height: 1.4;
+}
+
+/* Estructura del Formulario */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.payment-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.payment-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 440px) {
+  .payment-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.payment-form label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Inputs de Datos */
+.payment-form input,
+.payment-form select {
+  background-color: var(--rich-black) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  color: var(--white) !important;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+  width: 100%;
+}
+
+.payment-form input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.payment-form input:focus,
+.payment-form select:focus {
+  outline: none;
+  border-color: var(--medium-slate);
+  box-shadow: 0 0 0 3px rgba(102, 102, 255, 0.2);
+}
+
+/* Arreglo para el selector de marcas sin distorsionar la flecha */
+.payment-form .select-wrapper {
+  position: relative;
+}
+
+.payment-form .select-wrapper::after {
+  content: "▼";
+  font-size: 0.65rem;
+  color: var(--periwinkle);
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.payment-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+}
+
+/* Botón de Enviar Transacción */
+.btn-submit-payment {
+  background-color: var(--medium-slate);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 12px rgba(102, 102, 255, 0.25);
+}
+
+.btn-submit-payment:hover {
+  background-color: #5555ff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(102, 102, 255, 0.35);
+}
+
+/* Descargo de Responsabilidad (Security Area) */
+.security-badge {
+  background-color: rgba(102, 102, 255, 0.04);
+  border: 1px dashed rgba(102, 102, 255, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+
+.security-badge p {
+  font-size: 0.8rem;
+  color: var(--periwinkle);
+  line-height: 1.4;
+  margin: 0;
+}

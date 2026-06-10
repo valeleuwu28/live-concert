@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Módulo: Historial de Transmisiones (My Streams) - Estilo Premium Dark
+   ========================================================================== */
+
+:root {
+  --rich-black: #0c0c16;
+  --card-bg: #161629;
+  --medium-slate: #6666ff;
+  --periwinkle: #b8baff;
+  --columbia-blue: #c9e8ff;
+  --white: #ffffff;
+  --live-color: #2ecc71;
+  --ended-color: #7f8c8d;
+  --upcoming-color: #f1c40f;
+  --transition-fast: all 0.2s ease;
+}
+
+.dashboard-page {
+  background-color: var(--rich-black);
+  color: var(--white);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.panel-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Cabecera */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(102, 102, 255, 0.15);
+  padding-bottom: 1.5rem;
+}
+
+.header-title-wrapper h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.header-title-wrapper p {
+  color: var(--columbia-blue);
+  opacity: 0.65;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* Rejilla de Tarjetas de Estadísticas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  background-color: var(--card-bg);
+  border: 1px solid rgba(102, 102, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transition: var(--transition-fast);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--medium-slate);
+  box-shadow: 0 12px 30px rgba(102, 102, 255, 0.1);
+}
+
+.stat-icon-box {
+  background-color: rgba(102, 102, 255, 0.1);
+  font-size: 1.8rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-number small {
+  font-size: 1rem;
+  margin-left: 2px;
+  color: var(--periwinkle);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--columbia-blue);
+  opacity: 0.6;
+  margin-top: 0.1rem;
+}
+
+/* Sección de Historial */
+.table-section h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: var(--periwinkle);
+}
+
+/* Envoltura responsiva para prevenir roturas en dispositivos móviles */
+.table-responsive-wrapper {
+  background-color: var(--card-bg);
+  border: 1px solid rgba(102, 102, 255, 0.15);
+  border-radius: 16px;
+  overflow-x: auto;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Tabla Estilizada */
+.stream-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.stream-table th {
+  background-color: rgba(12, 12, 22, 0.6);
+  color: var(--columbia-blue);
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(102, 102, 255, 0.2);
+}
+
+.stream-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(102, 102, 255, 0.1);
+  vertical-align: middle;
+}
+
+.stream-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.stream-table tbody tr:hover td {
+  background-color: rgba(102, 102, 255, 0.03);
+}
+
+/* Elementos Internos de la Tabla */
+.thumbnail-container {
+  width: 70px;
+  height: 42px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--rich-black);
+  border: 1px solid rgba(248, 248, 255, 0.1);
+}
+
+.thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stream-title-text {
+  font-weight: 600;
+  color: var(--white);
+  font-size: 1rem;
+}
+
+.text-muted {
+  color: var(--columbia-blue);
+  opacity: 0.7;
+}
+
+.font-mono {
+  font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9rem;
+}
+
+.views-count {
+  color: var(--periwinkle);
+}
+
+/* Badges Dinámicos */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.badge-live {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: var(--live-color);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.badge-ended {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--ended-color);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge-upcoming {
+  background-color: rgba(241, 196, 15, 0.1);
+  color: var(--upcoming-color);
+  border: 1px solid rgba(241, 196, 15, 0.3);
+}
+
+/* Punto parpadeante para el Badge En Vivo */
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--live-color);
+  border-radius: 50%;
+  display: inline-block;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+/* Botones de acción dentro de la fila */
+.btn-action-live {
+  background-color: var(--live-color);
+  color: var(--rich-black) !important;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: var(--transition-fast);
+  display: inline-block;
+}
+
+.btn-action-live:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+  box-shadow: 0 0 12px rgba(46, 204, 113, 0.4);
+}
+
+.btn-action-disabled {
+  color: var(--columbia-blue);
+  opacity: 0.3;
+  font-size: 0.9rem;
+}
+
+/* Estado Vacío (Empty State) */
+.empty-state-card {
+  background-color: var(--card-bg);
+  border: 2px dashed rgba(102, 102, 255, 0.2);
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+
+.empty-state-card p {
+  color: var(--columbia-blue);
+  opacity: 0.6;
+  max-width: 400px;
+  margin: 0 auto 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

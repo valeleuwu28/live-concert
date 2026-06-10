@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Módulo: Subida de VOD y Transcodificación HLS - LiveConcert Estilo
+   ========================================================================== */
+
+:root {
+  --rich-black: #0c0c16;
+  --card-bg: #161629;
+  --medium-slate: #6666ff;
+  --periwinkle: #b8baff;
+  --columbia-blue: #c9e8ff;
+  --white: #ffffff;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-page {
+  background-color: var(--rich-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.vod-container {
+  background-color: var(--card-bg) !important;
+  border: 1px solid rgba(102, 102, 255, 0.25);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 650px;
+  padding: 3rem;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(102, 102, 255, 0.1);
+}
+
+.back-link {
+  color: var(--periwinkle);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.back-link:hover {
+  color: var(--white);
+  transform: translateX(-4px);
+}
+
+.vod-header {
+  margin-bottom: 2.5rem;
+}
+
+.vod-header h1 {
+  font-size: 2rem;
+  color: var(--white);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.vod-header p {
+  color: var(--columbia-blue);
+  opacity: 0.7;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+/* Formulario e Inputs de Texto */
+.vod-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  background-color: var(--rich-black) !important;
+  border: 1px solid rgba(248, 248, 255, 0.15);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  color: var(--white) !important;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transition-smooth);
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--medium-slate);
+  box-shadow: 0 0 0 4px rgba(102, 102, 255, 0.25);
+}
+
+/* Grid para organizar los dos archivos lado a lado */
+.form-grid-files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 500px) {
+  .form-grid-files {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cajas de Subida Customizadas */
+.file-box-custom {
+  position: relative;
+  height: 110px;
+  background-color: rgba(12, 12, 22, 0.6);
+  border: 2px dashed rgba(102, 102, 255, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.file-box-custom:hover {
+  border-color: var(--medium-slate);
+  background-color: rgba(102, 102, 255, 0.05);
+}
+
+.file-box-custom input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.file-box-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.file-box-placeholder span {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.file-box-placeholder p {
+  font-size: 0.85rem;
+  color: var(--columbia-blue);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+/* Botón de Enviar */
+.btn-submit-vod {
+  background: linear-gradient(90deg, var(--medium-slate), #8844ff) !important;
+  color: var(--white) !important;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(102, 102, 255, 0.3);
+  transition: var(--transition-smooth);
+  margin-top: 0.5rem;
+}
+
+.btn-submit-vod:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(102, 102, 255, 0.5);
+  filter: brightness(1.1);
+}
+
+/* Alertas */
+.alert-error,
+.alert-success {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.alert-error {
+  background-color: rgba(255, 82, 82, 0.1) !important;
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  color: #ff8a8a !important;
+}
+
+.alert-success {
+  background-color: rgba(46, 204, 113, 0.1) !important;
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  color: #a3e4d7 !important;
+}
+
+/* ==========================================================================
+   Pantalla de Bloqueo Interactiva (Processing Overlay)
+   ========================================================================== */
+.processing-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(12, 12, 22, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.loader-content {
+  max-width: 460px;
+  text-align: center;
+}
+
+.loader-content h3 {
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.loader-content p {
+  color: var(--columbia-blue);
+  font-size: 0.95rem;
+  opacity: 0.7;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.loader-content small {
+  color: #ff8a8a;
+  font-weight: 600;
+  display: block;
+  margin-top: 1rem;
+}
+
+/* Spinner Animado */
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(102, 102, 255, 0.1);
+  border-top-color: var(--medium-slate);
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Barra de Carga Infinita Simulada */
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--medium-slate), #00ffcc);
+  border-radius: 10px;
+  position: absolute;
+  animation: loadMove 1.8s ease-in-out infinite;
+}
+
+@keyframes loadMove {
+  0% {
+    left: -40%;
+  }
+  50% {
+    left: 100%;
+    width: 60%;
+  }
+  100% {
+    left: 100%;
+    width: 40%;
+  }
+}

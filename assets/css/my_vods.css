@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Componente: Gestor de Contenido VOD del Artista (Media Library)
+   ========================================================================== */
+
+:root {
+  --rich-black: #0c0c16;
+  --card-bg: #161629;
+  --medium-slate: #6666ff;
+  --periwinkle: #b8baff;
+  --white: #ffffff;
+  --text-muted: rgba(201, 232, 255, 0.6);
+  --error-red: #ff4a4a;
+  --transition-normal: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.artist-panel-page {
+  background-color: var(--rich-black);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* Badge de Rol en Header */
+.badge-role {
+  font-size: 0.65rem;
+  background-color: rgba(102, 102, 255, 0.15);
+  color: var(--periwinkle);
+  border: 1px solid rgba(102, 102, 255, 0.3);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* Layout Principal */
+.vods-manager-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.manager-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .manager-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .manager-header .btn {
+    width: 100%;
+  }
+}
+
+.header-titles h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 0.5rem 0;
+}
+
+.header-titles p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin: 0;
+  max-width: 700px;
+  line-height: 1.5;
+}
+
+/* Grid de Videos */
+.vods-management-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Tarjeta Multimedia */
+.vod-management-card {
+  background-color: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  transition: var(--transition-normal);
+}
+
+.vod-management-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(102, 102, 255, 0.25);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* Contenedor de Miniatura */
+.cover-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* Relación de aspecto 16:9 estricta */
+  background-color: #000;
+  overflow: hidden;
+}
+
+.vod-card-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-normal);
+}
+
+.vod-management-card:hover .vod-card-cover {
+  transform: scale(1.04);
+}
+
+.duration-tag {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* Cuerpo de la Tarjeta */
+.vod-card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.vod-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Analíticas de la Tarjeta */
+.vod-card-analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.analytic-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.analytic-item .value {
+  font-weight: 500;
+}
+
+/* Botones de Acción Internos */
+.vod-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 1rem;
+}
+
+.btn-action-sm {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.55rem;
+  border-radius: 8px;
+  text-align: center;
+  transition: var(--transition-normal);
+}
+
+.btn-action-preview {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-action-preview:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-action-delete {
+  background-color: rgba(255, 74, 74, 0.08);
+  color: var(--error-red);
+  border: 1px solid rgba(255, 74, 74, 0.2);
+}
+
+.btn-action-delete:hover {
+  background-color: var(--error-red);
+  color: var(--white);
+  border-color: var(--error-red);
+  box-shadow: 0 4px 12px rgba(255, 74, 74, 0.2);
+}
+
+/* Alertas Estilizadas */
+.alert-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alert-box.success {
+  background-color: rgba(0, 255, 204, 0.08);
+  color: #00ffcc;
+  border: 1px solid rgba(0, 255, 204, 0.2);
+}
+
+.alert-box.error {
+  background-color: rgba(255, 74, 74, 0.08);
+  color: var(--error-red);
+  border: 1px solid rgba(255, 74, 74, 0.2);
+}
+
+.alert-icon {
+  font-size: 1.2rem;
+}
+
+.alert-box p {
+  margin: 0;
+}
+
+/* Estado Vacío */
+.empty-vods-state {
+  background-color: var(--card-bg);
+  border: 1px dashed rgba(102, 102, 255, 0.2);
+  border-radius: 20px;
+  padding: 6rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.empty-graphic {
+  font-size: 3.5rem;
+  opacity: 0.35;
+  margin-bottom: 0.5rem;
+}
+
+.empty-vods-state h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.empty-vods-state p {
+  color: var(--text-muted);
+  max-width: 460px;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 0.5rem 0;
+}

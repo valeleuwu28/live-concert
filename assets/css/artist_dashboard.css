@@ -1,0 +1,234 @@
+/* Paleta Creator/Artist Mode */
+:root {
+  --bg-main: #09090b;
+  --bg-sidebar: #121214;
+  --bg-card: #18181b;
+  --primary: #8b5cf6; /* Morado eléctrico estilo "Streamer/Artista" */
+  --primary-hover: #a78bfa;
+  --live-color: #ef4444; /* Rojo brillante para En Vivo */
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border: #27272a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* BARRA LATERAL (SIDEBAR) */
+header {
+  width: 280px;
+  background-color: var(--bg-sidebar);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 35px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-group-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin: 15px 0 8px 10px;
+  font-weight: 700;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+nav a:hover,
+nav li.active a {
+  color: var(--text-main);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+nav li.active a {
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background-color: rgba(139, 92, 246, 0.08);
+  color: #fff;
+}
+
+nav li.logout a {
+  margin-top: 30px;
+  color: #f43f5e;
+}
+nav li.logout a:hover {
+  background-color: rgba(244, 63, 94, 0.08);
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+  flex-grow: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.welcome-header {
+  margin-bottom: 35px;
+}
+
+.welcome-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 5px;
+}
+
+.welcome-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* CUADRÍCULA DE ESTADÍSTICAS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.stat-card .value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+/* Badge dinámico de "Live" */
+.live-pulse {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  color: var(--live-color);
+  font-weight: 700;
+}
+
+/* Animación parpadeante para el directo */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--live-color);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+}
+
+/* Accesos Directos Rápidos */
+.quick-actions {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.quick-actions h2 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.btn-action {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background-color: #202024;
+  color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}

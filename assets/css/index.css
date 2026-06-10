@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Variables de Color (Basadas en la paleta provista)
+   ========================================================================== */
+:root {
+  --rich-black: #0c0c16; /* Fondo principal */
+  --medium-slate: #6666ff; /* Color de acento primario (Botones principales) */
+  --periwinkle: #b8baff; /* Textos secundarios y enlaces hover */
+  --columbia-blue: #c9e8ff; /* Texto principal y bordes sutiles */
+  --celadon: #b9f0d7; /* Detalles de éxito/en vivo y botones secundarios */
+  --card-bg: #161629; /* Fondo para las tarjetas (un tono más claro que rich-black) */
+  --warning: #ff6b6b; /* Color de alerta para restricciones */
+}
+
+/* ==========================================================================
+   Estilos Generales
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--rich-black);
+  color: var(--columbia-blue);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--periwinkle);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--celadon);
+}
+
+/* ==========================================================================
+   Header y Navegación
+   ========================================================================== */
+header {
+  background-color: rgba(12, 12, 22, 0.95);
+  border-bottom: 1px solid rgba(184, 186, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+}
+
+nav .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+nav ul a {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Contenedor Principal y Secciones
+   ========================================================================== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 4rem;
+}
+
+section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  border-left: 4px solid var(--medium-slate);
+  padding-left: 0.75rem;
+}
+
+/* ==========================================================================
+   Hero Section - Edición Premium (Grande, Centrada y Degradado Morado)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  /* Degradado fluido de Rich Black (#0c0c16) a Medium Slate Blue (#6666ff) */
+  background: linear-gradient(135deg, #0c0c16 20%, #1c133a 60%, #3b2d75 100%);
+  border-radius: 24px;
+  margin: 3rem auto;
+  max-width: 1160px;
+  width: calc(100% - 2rem);
+
+  /* Aumentamos el padding vertical para que sea mucho más grande e imponente */
+  padding: 8rem 2rem;
+
+  /* Centrado absoluto de los elementos hijos */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  overflow: hidden;
+  border: 1px solid rgba(102, 102, 255, 0.3);
+  /* Sutil resplandor morado de fondo para dar profundidad */
+  box-shadow: 0 20px 50px rgba(102, 102, 255, 0.1);
+}
+
+/* Capa de brillo interna para suavizar el degradado */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(102, 102, 255, 0.15) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Contenedor del cuerpo para asegurar el centrado y ancho máximo del texto */
+.hero-body {
+  position: relative;
+  z-index: 2;
+  max-width: 800px; /* Un poco más ancho para albergar el texto grande */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-badge {
+  background-color: rgba(184, 186, 255, 0.15);
+  color: var(--celadon); /* Resalta más en el fondo morado */
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  display: inline-block;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(184, 186, 255, 0.3);
+}
+
+/* El título principal ahora es mucho más gigante */
+.hero-section h1 {
+  font-size: 4rem; /* Subido de 3rem a 4rem */
+  color: var(--white);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1.5px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.hero-section p {
+  font-size: 1.35rem;
+  color: var(--columbia-blue);
+  margin: 0 auto 3rem auto;
+  line-height: 1.5;
+}
+
+.hero-section .btn-large {
+  padding: 1.1rem 2.5rem;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(102, 102, 255, 0.4);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.hero-section .btn-large:hover {
+  transform: translateY(-3px) scale(1.02);
+  background-color: #7777ff;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 5rem 1.5rem;
+  }
+
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-section p {
+    font-size: 1.1rem;
+  }
+}
+.content-section {
+  margin-top: 4.5rem;
+}
+
+/* El contenedor del título ahora tiene un fondo estilizado */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, rgba(81, 23, 149, 0.926) 0%);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border-left: 5px solid var(--medium-slate);
+}
+
+.section-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+/* Indicador de "EN DIRECTO AHORA" en un rojo vibrante de alerta */
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ff3333; /* Rojo intenso */
+  letter-spacing: 1px;
+  background-color: rgba(255, 51, 51, 0.1);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 51, 51, 0.2);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ff3333; /* Punto rojo */
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.7);
+  animation: pulseRed 1.6s infinite;
+}
+
+@keyframes pulseRed {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(255, 51, 51, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 51, 51, 0);
+  }
+}
+
+/* ==========================================================================
+   Componentes: Tarjetas con Imágenes Integradas
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid rgba(184, 186, 255, 0.1);
+  border-radius: 16px; /* Bordes un poco más suaves */
+  overflow: hidden; /* Crucial para que la imagen no se salga de los bordes redondeados */
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(102, 102, 255, 0.5);
+  box-shadow: 0 15px 30px rgba(102, 102, 255, 0.15);
+}
+
+/* Contenedor de la imagen (Formato horizontal de video 16:9) */
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* Relación de aspecto 16:9 perfecta */
+  background-color: #05050b; /* Fondo por si la imagen tarda en cargar */
+  overflow: hidden;
+}
+
+.card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Mantiene la proporción de la imagen sin deformarla */
+  transition: transform 0.5s ease;
+}
+
+/* Efecto de zoom en la imagen cuando pasas el mouse por la tarjeta */
+.card:hover .card-img {
+  transform: scale(1.06);
+}
+
+/* Badge flotando sobre la imagen */
+.card-image-wrapper .badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.badge-live {
+  background-color: #ff3333;
+  color: #ffffff;
+}
+
+.badge-vod {
+  background-color: var(--medium-slate);
+  color: #ffffff;
+}
+
+/* Cuerpo del texto dentro de la tarjeta */
+.card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Hace que el contenido ocupe el espacio restante */
+}
+
+.stream-artist {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--periwinkle);
+  margin-bottom: 0.5rem;
+}
+
+.card h3 {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+
+.card-description {
+  font-size: 0.9rem;
+  color: var(--columbia-blue);
+  opacity: 0.85;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+/* Contenedor inferior para los botones de acción */
+.card-actions {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+/* ==========================================================================
+   Componentes: Botones Integrados
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; /* Botones de ancho completo para mejor clicabilidad */
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-watch {
+  background-color: var(--celadon);
+  color: var(--rich-black);
+}
+
+.btn-watch:hover {
+  background-color: #9fe2c3;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Botón Principal (Hero / Registro) */
+.btn-primary {
+  background-color: var(--medium-slate);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #5555ff;
+  color: #ffffff;
+}
+
+/* Botón Ver Ahora (Acceso concedido) */
+.btn-watch {
+  background-color: var(--celadon);
+  color: var(--rich-black);
+  margin-top: auto; /* Empuja el botón al final de la tarjeta */
+}
+
+.btn-watch:hover {
+  background-color: #a3e6c6;
+  color: var(--rich-black);
+}
+
+/* Botón Suscribirse (Acceso restringido) */
+.btn-subscribe {
+  background-color: transparent;
+  border: 2px solid var(--periwinkle);
+  color: var(--periwinkle);
+  margin-top: auto;
+}
+
+.btn-subscribe:hover {
+  background-color: var(--periwinkle);
+  color: var(--rich-black);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+  border-top: 1px solid rgba(184, 186, 255, 0.1);
+  color: var(--periwinkle);
+  font-size: 0.9rem;
+}

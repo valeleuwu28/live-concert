@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Componente: Sala de Cine Virtual e Inmersiva (VOD Media Player)
+   ========================================================================== */
+
+:root {
+  --cinema-black: #05050a;
+  --panel-dark: #0f0f1c;
+  --medium-slate: #6666ff;
+  --neon-magenta: #ff00ff;
+  --white: #ffffff;
+  --text-muted: rgba(201, 232, 255, 0.5);
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Modo Cine Completo */
+body.cinema-mode {
+  background-color: var(--cinema-black);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.theater-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Encabezado Cinematográfico */
+.theater-header {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 15, 28, 0.9) 0%,
+    rgba(5, 5, 10, 0) 100%
+  );
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  z-index: 10;
+}
+
+@media (max-width: 680px) {
+  .theater-header {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+}
+
+.close-theater-btn {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.7rem 1.25rem;
+  border-radius: 30px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.close-theater-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(-3px);
+}
+
+.playing-info {
+  text-align: right;
+}
+
+@media (max-width: 680px) {
+  .playing-info {
+    text-align: left;
+  }
+}
+
+.badge-live-vod {
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: var(--neon-magenta);
+  background-color: rgba(255, 0, 255, 0.1);
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.vod-main-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.vod-artist-name {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.vod-artist-name strong {
+  color: #c9e8ff;
+}
+
+/* Escenario Principal del Contenedor de Video ($16:9$ Proporcional) */
+.stage-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 500px) {
+  .stage-container {
+    padding: 0;
+  }
+}
+
+.video-wrapper-16-9 {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* Relación de aspecto 16:9 perfecta */
+  background-color: #000000;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(102, 102, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 500px) {
+  .video-wrapper-16-9 {
+    border-radius: 0;
+    border: none;
+  }
+}
+
+/* Ajuste absoluto para frames e inyecciones multimedia */
+.video-wrapper-16-9 iframe,
+.video-wrapper-16-9 video.native-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Pantalla de Error Controlada */
+.player-error-fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--panel-dark);
+  padding: 2rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.error-graphics {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.player-error-fallback h3 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.player-error-fallback p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 400px;
+  margin: 0 0 1.5rem 0;
+}
+
+.error-url-log {
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #ff6b6b;
+  max-width: 90%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Pie de Sala Terminado */
+.theater-footer {
+  padding: 2rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.meta-footer-details {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 1.5rem;
+}
+
+.meta-footer-details h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  color: #b8baff;
+}
+
+.meta-footer-details p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}

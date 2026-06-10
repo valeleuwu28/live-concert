@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Módulo de Autenticación - Corrección de Contraste y Letras Blancas
+   ========================================================================== */
+
+/* Limpiamos el selector universal para evitar conflictos de fondo */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Declaración de variables de tu paleta (Por si no se cargaron antes) */
+:root {
+  --rich-black: #0c0c16;
+  --card-bg: #161629;
+  --medium-slate: #6666ff;
+  --periwinkle: #b8baff;
+  --columbia-blue: #c9e8ff;
+  --white: #ffffff;
+  --transition-smooth: all 0.3s ease;
+}
+
+.auth-page {
+  background-color: var(--rich-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* Contenedor central (Caja de Login) */
+.auth-container {
+  background-color: var(
+    --card-bg
+  ) !important; /* Forzamos el fondo gris oscuro de la paleta */
+  border: 1px solid rgba(93, 27, 217, 0.8); /* Tu borde morado vibrante */
+  border-radius: 20px;
+  width: 100%;
+  max-width: 440px;
+  padding: 2.5rem;
+  /* Cambiamos la sombra blanca intensa por un resplandor morado/negro de concierto */
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(93, 27, 217, 0.2);
+  position: relative;
+}
+
+/* Enlace para volver atrás */
+.back-home {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--white) !important; /* Letra blanca */
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  transition: var(--transition-smooth);
+  opacity: 0.8;
+}
+
+.back-home:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Encabezado del Formulario */
+.auth-header {
+  margin-bottom: 2rem;
+}
+
+.auth-logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--periwinkle) !important;
+  display: block;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.5px;
+}
+
+/* Título H1 en Blanco Destacado */
+.auth-container h1 {
+  font-size: 1.8rem;
+  color: var(--white) !important; /* Letra blanca brillante */
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+/* Párrafo descriptivo en Blanco Suave */
+.auth-container p {
+  font-size: 0.95rem;
+  color: var(--white) !important; /* Letra blanca */
+  opacity: 0.8; /* Un toque de opacidad para jerarquía visual */
+  line-height: 1.4;
+}
+
+/* Estilos del Formulario e Inputs */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Etiquetas de los inputs en Blanco */
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white) !important; /* Letra blanca */
+}
+
+.form-group input {
+  background-color: var(
+    --rich-black
+  ) !important; /* Fondo negro interno del input */
+  border: 1px solid rgba(248, 248, 255, 0.2); /* Borde sutil */
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--white) !important; /* Texto que escribe el usuario en blanco */
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+  width: 100%;
+}
+
+/* Al hacer foco mantenemos el fondo oscuro para que la letra blanca sea legible */
+.form-group input:focus {
+  outline: none;
+  border-color: var(--medium-slate);
+  box-shadow: 0 0 0 3px rgba(102, 102, 255, 0.3);
+  background-color: var(--rich-black) !important;
+}
+
+/* Placeholders (Textos de guía internos) */
+.form-group input::placeholder {
+  color: var(--white);
+  opacity: 0.35; /* Blanco semi-transparente */
+}
+
+/* Mensaje de Alerta / Error Estilo Dark */
+.alert-error {
+  background-color: rgba(255, 82, 82, 0.1) !important;
+  border: 1px solid rgba(255, 82, 82, 0.4);
+  color: #ff8a8a !important; /* Rojo claro legible sobre fondo oscuro */
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+/* Enlace inferior de registro */
+.auth-footer {
+  text-align: center;
+  margin-top: 1.75rem;
+  font-size: 0.9rem;
+  color: var(--white) !important; /* Letra blanca */
+}
+
+.auth-footer a {
+  color: var(--periwinkle) !important; /* Destaca el enlace en tono lavanda */
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.auth-footer a:hover {
+  color: var(--white) !important;
+  text-decoration: underline;
+}
+
+.btn-primary {
+  background-color: var(--medium-slate) !important;
+  border: none;
+  color: var(--white) !important;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
